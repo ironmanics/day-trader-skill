@@ -48,6 +48,7 @@ import argparse
 import csv
 import datetime
 import gzip
+import http.client
 import io
 import json
 import os
@@ -279,6 +280,8 @@ def _get(url, timeout=20):
         return e.code, body
     except urllib.error.URLError as e:
         raise AlertError("could not reach %s: %s" % (url.split("/")[2], e.reason))
+    except (OSError, http.client.HTTPException) as e:  # a timeout or drop while reading
+        raise AlertError("could not read %s: %s" % (url.split("/")[2], e))
 
 
 def fetch(url, timeout=20):

@@ -159,5 +159,19 @@ class Cli(unittest.TestCase):
                          ["RevenueFromContractWithCustomerExcludingAssessedTax"])
 
 
+class ReadTimeout(unittest.TestCase):
+    def test_a_timeout_is_a_facts_error_not_a_crash(self):
+        def slow(*a, **k):
+            raise TimeoutError("The read operation timed out")
+        real, facts.urllib.request.urlopen = facts.urllib.request.urlopen, slow
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                guard = facts.sec_guard.Guard(state_dir=d, pause=0)
+                with self.assertRaises(facts.FactsError):
+                    facts.Fetcher(ua="test", guard=guard).json("https://example.invalid/x", "x.json")
+        finally:
+            facts.urllib.request.urlopen = real
+
+
 if __name__ == "__main__":
     unittest.main()

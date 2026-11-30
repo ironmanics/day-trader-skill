@@ -450,5 +450,17 @@ class Cli(unittest.TestCase):
         self.assertIn("no rules", err)
 
 
+class ReadTimeout(unittest.TestCase):
+    def test_a_timeout_is_an_alert_error_not_a_crash(self):
+        def slow(*a, **k):
+            raise TimeoutError("The read operation timed out")
+        real, alerts._urlopen = alerts._urlopen, slow
+        try:
+            with self.assertRaises(alerts.AlertError):
+                alerts.fetch("https://example.invalid/x")
+        finally:
+            alerts._urlopen = real
+
+
 if __name__ == "__main__":
     unittest.main()

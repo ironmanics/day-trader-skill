@@ -204,5 +204,30 @@ class Check(unittest.TestCase):
         self.assertEqual(state["last_check"], now.isoformat())
 
 
+class Failures(unittest.TestCase):
+    def test_a_timeout_is_a_note_not_a_crash(self):
+        def slow(*a, **k):
+            raise TimeoutError("The read operation timed out")
+        real, news.urllib.request.urlopen = news.urllib.request.urlopen, slow
+        try:
+            with self.assertRaises(news.NewsError):
+                news.Fetcher(pause=0).get("https://example.invalid/feed", "x.xml")
+        finally:
+            news.urllib.request.urlopen = real
+
+    def test_a_dashed_class_share_finds_its_filings(self):
+        asked = []
+
+        class Fake(object):
+            def get(self, url, name, sec=False):
+                asked.append(name)
+                raise news.NewsError("no data")
+
+        errors = []
+        news.collect(Fake(), {"BRK-B": None}, {"ciks": {"BRK.B": "0001067983"}}, errors=errors)
+        self.assertIn("sec-8-K-0001067983.xml", asked)
+        self.assertNotIn("no SEC CIK for BRK-B", errors)
+
+
 if __name__ == "__main__":
     unittest.main()

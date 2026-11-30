@@ -43,6 +43,7 @@ import datetime as _dt
 import email.utils
 import gzip
 import hashlib
+import http.client
 import importlib.util
 import json
 import os
@@ -250,6 +251,8 @@ class Fetcher(object):
             raise NewsError("HTTP %s for %s" % (exc.code, url))
         except urllib.error.URLError as exc:
             raise NewsError("could not reach %s: %s" % (url, exc.reason))
+        except (OSError, http.client.HTTPException) as exc:  # a timeout or drop while reading
+            raise NewsError("could not read %s: %s" % (url, exc))
 
 
 def yahoo_symbol(ticker):
@@ -454,7 +457,7 @@ def collect(fetcher, watch, state, sec=True, forms=("8-K",), count=10, errors=No
             errors.append("SEC ticker list: %s" % exc)
             ciks = {}
         for t in sorted(watch):
-            cik = ciks.get(t)
+            cik = ciks.get(t.replace("-", "."))  # cik_map keys use dots: BRK-B is BRK.B
             if not cik:
                 if ciks:
                     errors.append("no SEC CIK for %s" % t)

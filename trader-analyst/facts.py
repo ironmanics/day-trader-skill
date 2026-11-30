@@ -42,6 +42,7 @@ Numbers only: this tool never says whether a stock is a buy.
 import argparse
 import datetime as _dt
 import gzip
+import http.client
 import importlib.util
 import json
 import os
@@ -171,6 +172,8 @@ class Fetcher(object):
             raise FactsError("HTTP %s for %s" % (exc.code, url))
         except urllib.error.URLError as exc:
             raise FactsError("could not reach %s: %s" % (url, exc.reason))
+        except (OSError, http.client.HTTPException) as exc:  # a timeout or drop while reading
+            raise FactsError("could not read %s: %s" % (url, exc))
 
 
 # ---------------------------------------------------------------- facts
