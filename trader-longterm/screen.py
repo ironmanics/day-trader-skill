@@ -183,14 +183,16 @@ def run(a):
          "max_drawdown": a.max_drawdown / 100.0}
     rows, counts, last_date = screen_prices(data, symbols, now, r, a.min_price, a.min_dollar_volume)
     check = a.cmd == "check"
+    by_momentum = lambda x: (-x["mom_12_1_pct"], x["symbol"])
     if facts:
-        need = [x["symbol"] for x in rows if check or x["passed"]]
+        # same order as the printed list, so a budget or block defers the lowest momentum
+        need = [x["symbol"] for x in sorted(rows, key=by_momentum) if check or x["passed"]]
         scan.progress(a, "Reading SEC figures for %d stocks..." % len(need))
         funds = fundamentals(facts, need, ua, a.facts_offline, a.sec_budget)
         for x in rows:
             if x["symbol"] in funds:
                 x["fundamentals"] = funds[x["symbol"]]
-    listed = rows if check else sorted((x for x in rows if x["passed"]), key=lambda x: (-x["mom_12_1_pct"], x["symbol"]))
+    listed = rows if check else sorted((x for x in rows if x["passed"]), key=by_momentum)
     if facts and not check:
         fl = [x["fundamentals"] for x in listed]
         counts["sec_deferred"] = sum(1 for g in fl if g.get("deferred"))

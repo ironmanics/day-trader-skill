@@ -197,6 +197,22 @@ class Cli(unittest.TestCase):
         code, _, _ = self.run_cli(["run", "--symbols", "DOWN", "--no-write"])
         self.assertEqual(code, 1)
 
+    def test_sec_budget_goes_to_the_highest_momentum_first(self):
+        with open(self.fix, "w") as fh:
+            json.dump(spark_doc({"AAA": trend(0.001), "ZZZ": trend(0.002)}), fh)
+        fake = fake_facts({"AAA": (5.0, 5.0), "ZZZ": (5.0, 5.0)})
+        fake.user_agent = lambda ua, config: None
+        real, lt._sibling = lt._sibling, lambda folder, name: fake
+        try:
+            code, out, _ = self.run_cli(["run", "--symbols", "AAA,ZZZ", "--fundamentals", "--facts-offline",
+                                         self.d, "--sec-budget", "1", "--no-write", "--json", "--quiet"])
+        finally:
+            lt._sibling = real
+        self.assertEqual(code, 0)
+        doc = json.loads(out)
+        self.assertEqual([r["symbol"] for r in doc["rows"]], ["ZZZ"])
+        self.assertEqual(doc["counts"]["sec_deferred"], 1)
+
     def test_fundamentals_need_a_user_agent(self):
         code, _, err = self.run_cli(["run", "--symbols", "UP", "--fundamentals", "--no-write",
                                      "--config", os.path.join(self.d, "none.json")])

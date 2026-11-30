@@ -77,8 +77,9 @@ REITs and ETFs often have no usable figure; they are dropped and counted as
 
 `--fundamentals` goes through trader-analyst's `sec_guard.py`: paced to 4 requests a
 second, stopped for 15 minutes after any 403 or 429, and cached for 24 hours. A run
-makes at most `--sec-budget` live requests (default 300, `0` for no cap). Stocks cut
-off by the budget or a block are counted as "deferred", not failed: run again and
+makes at most `--sec-budget` live requests (default 300, `0` for no cap). Stocks are
+read highest 12-1 momentum first, so those cut off by the budget or a block are the
+lowest. They are counted as "deferred", not failed: run again and
 the cache covers the ones already fetched. Say so if any were deferred.
 
 ## Steps
