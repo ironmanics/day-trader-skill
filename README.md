@@ -52,7 +52,8 @@ Project-local instead of global: copy the same folders into your repo's
 top of a chat and it runs as a mode. You lose the Python tools, but the method
 works.
 
-The tools need Python 3.8 or newer. Nothing to pip install. The SEC tools
+The tools need Python 3.8 or newer. Nothing to pip install, except for
+`/trader-value`, which needs `xlrd` (`python3 -m pip install xlrd==2.0.2`). The SEC tools
 (news filings, the analyst) ask you to identify yourself: put your name and
 email in `trader/config.json` (`"sec_user_agent": "Your Name you@example.com"`)
 or in the `SEC_USER_AGENT` environment variable.
@@ -73,6 +74,7 @@ or in the `SEC_USER_AGENT` environment variable.
 | `/trader-analyst` | Earnings Analyst | Reads earnings reports and sums up what changed. |
 | `/trader-pelosi` | Pelosi Tracker | Reads Congress's stock-trade disclosures the minute they are filed. |
 | `/trader-longterm` | Long-Term Screen | Fork addition. Lists stocks that pass fixed trend and drawdown rules over two years of daily closes. Numbers only, no picks. |
+| `/trader-value` | Valuation Panel | Fork addition. Five valuation measures (Buffett, CAPE, Fed Model, Rule of 20, Tobin's Q), each marked over or under a stated benchmark. Needs `xlrd`. |
 
 ## How to use it
 
