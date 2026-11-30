@@ -50,6 +50,12 @@ class Repo(unittest.TestCase):
             self.assertGreater(len(fm), 200, "%s description is too thin" % s)
             self.assertGreater(len(text.splitlines()), 60, s)
 
+    def test_dollar_amounts_in_skill_bodies_are_escaped(self):
+        # Claude Code replaces $0, $1, ... and $ARGUMENTS in a skill body with what the user typed
+        for s in SKILLS:
+            fm, text = frontmatter(os.path.join(ROOT, s, "SKILL.md"))
+            self.assertNotRegex(text[len(fm) + 8:], r"(?<!\\)\$(\d|ARGUMENTS)", s)
+
     def test_order_path_skills_carry_the_safety_rule(self):
         for s in ORDER_PATH:
             _, text = frontmatter(os.path.join(ROOT, s, "SKILL.md"))

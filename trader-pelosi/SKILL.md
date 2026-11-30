@@ -48,7 +48,7 @@ python3 "${CLAUDE_SKILL_DIR}/ptr.py" --help
   Clerk's site, with its DocID and link. Third-party trackers are fine for
   browsing but can be off (Capitol Trades showed Pelosi's trade dates one day
   earlier than her PTRs). The PTR wins.
-- **Amounts are ranges.** "$1,000,001 - $5,000,000", never "$3 million".
+- **Amounts are ranges.** "\$1,000,001 - \$5,000,000", never "\$3 million".
 - **Owner matters.** SP is the spouse, JT joint, DC a dependent child, blank
   the member. Pelosi's 2026 trades are all SP: Paul Pelosi.
 - **Say the delay.** Each row shows how many days passed between the trade
@@ -98,12 +98,12 @@ the PDF when a report runs over several pages.
 ```
 NEW Periodic Transaction Report: Hon. Nancy Pelosi (CA11) filed 2026-08-21, doc 20035143
   - spouse purchase, Bloom Energy Corporation Class A Common Stock (BE): 100 call
-    options, $100 strike, expires 2027-06-17, $1,000,001 - $5,000,000, traded
+    options, \$100 strike, expires 2027-06-17, \$1,000,001 - \$5,000,000, traded
     2026-07-24, disclosed 28 days later
 ```
 
 The same PTR also shows 10,000 and 5,000 BE shares, a second block of 100 BE
-calls on 07/28, Intel shares and 50 Intel calls ($50 strike, 6/17/27), and a
+calls on 07/28, Intel shares and 50 Intel calls (\$50 strike, 6/17/27), and a
 private real estate LLC with no ticker. Her other 2026 PTRs: 20033725
 (01/23), 20034836 (06/23, Intel and Uber calls) and 20035553 (10/02, a real
 estate LLC). Then: "This is a public disclosure filed 28 days after the trade.

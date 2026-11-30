@@ -61,7 +61,7 @@ ones used.
 | 12-1 momentum | close 21 days ago over close 252 days ago, above 0 % | `--min-momentum` |
 | near the 52-week high | within 25 % of it | `--max-off-high` |
 | 6-month drawdown | worst peak-to-trough fall no deeper than 40 % | `--max-drawdown` |
-| liquidity | price $5 or more and $5 million or more traded in the last session | `--min-price`, `--min-dollar-volume` |
+| liquidity | price \$5 or more and \$5 million or more traded in the last session | `--min-price`, `--min-dollar-volume` |
 
 Volatility (annualised, one year) and the distance from the 200-day average
 are shown for context and never filter. A stock needs 253 daily closes to be
