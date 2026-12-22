@@ -120,4 +120,4 @@ stock will go up. Taxes are not modelled: selling at a loss has tax rules
 - Past price behaviour does not predict returns. Screens like this pass stocks that later fall.
 - Free Yahoo prices are unofficial, can lag, and are split-adjusted but not dividend-adjusted.
 - The liquidity check uses one session's volume, not an average.
-- Nothing in this pack places an order except trader-broker, and only when the user types an explicit yes for that one order and clicks Allow once on Claude's own card.
+- Nothing in this pack places an order except trader-broker, and only when trader-risk passed that exact order today, the user types an explicit yes for that one order and clicks Allow once on Claude's own card.
